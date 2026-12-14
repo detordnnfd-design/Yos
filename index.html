@@ -253,10 +253,16 @@ async function load(){
   window.App.draw();
 }
 
+const limpiar=()=>{
+  $('#em').value='';$('#pw').value='';$('#er').textContent='';
+  prev={};
+  try{window.App.set({});$('#main').innerHTML='';$('#sh').classList.remove('on');$('#dr').classList.remove('on')}catch(e){}
+};
 onAuthStateChanged(auth,async u=>{
   U=u;
-  if(!u){$('#lg').style.display='flex';return}
+  if(!u){limpiar();$('#lg').style.display='flex';return}
   $('#lg').style.display='none';
+  $('#em').value='';$('#pw').value='';
   try{await load()}catch(e){console.error(e);$('#lg').style.display='flex';$('#er').textContent='No se pudieron cargar los datos: '+(e.code||e.message)}
 });
 
@@ -264,7 +270,7 @@ const MSG={'auth/invalid-credential':'Correo o contraseña incorrectos','auth/em
 const go=fn=>async()=>{$('#er').textContent='';try{await fn(auth,$('#em').value.trim(),$('#pw').value)}catch(e){$('#er').textContent=MSG[e.code]||e.message}};
 $('#lf').addEventListener('submit',go(signInWithEmailAndPassword));
 $('#br').addEventListener('click',go(createUserWithEmailAndPassword));
-window.cerrarSesion=()=>signOut(auth);
+window.cerrarSesion=async()=>{await signOut(auth);limpiar()};
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
