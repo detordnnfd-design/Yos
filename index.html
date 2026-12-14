@@ -248,7 +248,7 @@ onAuthStateChanged(auth,async u=>{
   U=u;
   if(!u){$('#lg').style.display='flex';return}
   $('#lg').style.display='none';
-  try{await load()}catch(e){console.error(e);$('#lg').style.display='flex';$('#er').textContent='No se pudieron cargar los datos (revisa las reglas de Firestore).'}
+  try{await load()}catch(e){console.error(e);$('#lg').style.display='flex';$('#er').textContent='No se pudieron cargar los datos: '+(e.code||e.message)}
 });
 
 const MSG={'auth/invalid-credential':'Correo o contraseña incorrectos','auth/email-already-in-use':'Ese correo ya tiene cuenta','auth/weak-password':'La contraseña debe tener al menos 6 caracteres','auth/invalid-email':'Correo no válido','auth/network-request-failed':'Sin conexión'};
