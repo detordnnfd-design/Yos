@@ -90,6 +90,9 @@ const EMPTY=()=>({pedidos:[],pagos:[],provs:[],compras:[],postres:[],man:{saldo:
 let S=EMPTY();
 const save=()=>{try{window.cloudSave&&window.cloudSave(S)}catch(e){toast('No se pudo sincronizar')}};
 window.App={get:()=>S,set:d=>{S=Object.assign(EMPTY(),d)},draw:()=>draw(),legacy:()=>{try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=n=>'L '+(+n||0).toLocaleString('es-HN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const fd=d=>d.split('-').reverse().join('/');
